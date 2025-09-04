@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- Configuración de codificación y visualización en dispositivos móviles -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Título de la página -->
+  <title>Empanadas Caseras | Pedido Online</title>
+  
+  <!-- Metadatos SEO -->
+  <meta name="description" content="Empanadas caseras en Uruguay: rellenos abundantes, masa casera y calidad. Hacé tu pedido online y recibí en tu casa. Delivery rápido y fácil por WhatsApp." />
+  <meta name="keywords" content="empanadas caseras, empanadas Uruguay, delivery empanadas, empanadas online, pedido por WhatsApp" />
+  <meta name="author" content="Tu Empanadería" />
+  
+ 
+</head>
+<body>
+  <!-- Header principal con imagen de fondo -->
+  <header>
+    <div class="hero">
+      <h1>Empanadas caseras, como las de la abuela</h1>
+      <p class="lead">Tradición familiar con más de 20 años de historia. Disfrutá de empanadas hechas con ingredientes frescos, masa casera y mucho relleno.</p>
+      <!-- Botón que baja al menú -->
+      <a class="btn btn-primary" id="ver-menu">Ver menú y pedir ahora</a>
+    </div>
+  </header>
+
+  <!-- Sobre nosotros -->
+  <section style="margin-top:2rem;background:#fff;padding:1.5rem 1rem;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.12)">
+    <h2 style="color:#d35400;font-size:2rem;margin-bottom:.5rem">Sobre nosotros</h2>
+    <p style="font-size:1.15rem;font-weight:500;color:#333;margin-bottom:1rem">
+     <span style="color:#e67e22;font-weight:bold">¡Bienvenidos!</span> Somos una familia apasionada por la cocina tradicional uruguaya. 
+     <span style="color:#d35400">Nuestras empanadas caseras</span> mantienen la receta de la abuela: <b>rellenos abundantes</b>, <b>masa crujiente</b> y <b>sabores auténticos</b>.
+    </p>
+    <ul style="list-style:disc inside;color:#555;font-size:1.05rem;margin-bottom:1rem">
+     <li><b>Más de 20 años</b> de experiencia y tradición</li>
+     <li>Ingredientes <b>frescos</b> y seleccionados</li>
+     <li>Entrega <b>rápida</b> y atención personalizada</li>
+     <li>¡Cada empanada hecha con <span style="color:#e67e22">mucho cariño</span>!</li>
+    </ul>
+    <p style="font-size:1.1rem;color:#444">
+     Lo que nos diferencia es la dedicación en cada detalle y el amor que ponemos en cada pedido. <span style="color:#d35400;font-weight:bold">¡Probá la diferencia!</span>
+    </p>
+  </section>
+  
+
+  <main>
+    <!-- Sección del menú -->
+    <section class="menu">
+      <h2 id="menu">Nuestro Menú</h2>
+      <p>Elegí tus sabores favoritos y combiná como quieras. Podés armar tu pedido individual o aprovechar nuestras promociones.</p>
+      <div class="categories" id="categories"></div>
+      <div class="items" id="items"></div>
+
+      <!-- Promociones -->
+      <h2 id="promos">Promociones</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem">
+        <!-- Promo 1 -->
+        <div style="background:#fff;padding:1rem;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1)">
+          <h4>Docena variada</h4>
+          <img src="productos/variadas.png" alt="Docena variada" style="width:100%;border-radius:8px;margin-bottom:.5rem">
+          <p class="small">12 empanadas surtidas (3 sabores) + salsa especial de la casa</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5rem">
+            <div class="price">USD 18.00</div>
+            <button class="add" onclick="addPromo('Docena variada',18)">Agregar</button>
+          </div>
+        </div>
+        <!-- Promo 2 -->
+        <div style="background:#fff;padding:1rem;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1)">
+          <h4>Combo 6 + bebida</h4>
+          <img src="productos/combo.jpg" alt="Combo 6 + bebida" style="width:100%;border-radius:8px;margin-bottom:.5rem">
+          <p class="small">6 empanadas a elección + bebida de 1L</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5rem">
+            <div class="price">USD 10.00</div>
+            <button class="add" onclick="addPromo('Combo 6 + bebida',10)">Agregar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carrito de compras -->
+    <aside class="cart">
+      <h3>Tu pedido</h3>
+      <div class="cart-list" id="cart-list">
+        <p class="small">No hay productos aún.</p>
+      </div>
+      <div class="cart-total"><span>Total</span><span id="total">USD 0.00</span></div>
+      <div style="margin-top:.6rem;display:flex;gap:.6rem;flex-direction:column">
+        <input id="direccion" type="text" placeholder="Ingresá tu dirección de entrega" style="padding:.6rem;border:1px solid #ddd;border-radius:8px" />
+        <a id="sendWa" class="wa-btn send" href="#">Enviar por WhatsApp</a>
+        <button class="wa-btn clear" onclick="clearCart()">Vaciar carrito</button>
+      </div>
+    </aside>
+
+   
+
+    <!-- Contacto y opiniones -->
+    <section style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px;background:#fff;padding:1rem;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1)">
+        <h3>Contacto</h3>
+        <p class="small">Tel: 099 946 914</p>
+        <p class="small">Dirección: Tu calle 123, Ciudad</p>
+        <p class="small">Redes: @tu_instagram</p>
+        <div id="map" style="height:160px;background:#eee;border-radius:8px;display:flex;align-items:center;justify-content:center">Mapa (insertar Google Maps)</div>
+      </div>
+
+      <div style="flex:1;min-width:260px;background:#fff;padding:1rem;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1)">
+        <h3>Opiniones</h3>
+        <p class="small">"Las mejores empanadas de la ciudad" — Ana</p>
+        <p class="small">"Masa perfecta y mucho relleno" — Pedro</p>
+        <p class="small">"El delivery fue rápido y la atención excelente" — Laura</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="small">© 2025 Tu Empanadería • Delivery de empanadas caseras • Pedido online por WhatsApp</div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

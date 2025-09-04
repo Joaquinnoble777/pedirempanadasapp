@@ -1,0 +1,210 @@
+
+    /* Variables globales de color y tipografía */
+    :root{
+      --red:#c62828;
+      --gold:#d4a017;
+      --brown:#6d4c41;
+      --bg:#fffaf4;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
+    }
+
+    /* Box-sizing global para evitar problemas de margen/padding */
+    *{box-sizing:border-box}
+
+    /* Estilos generales del body */
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#222;
+      line-height:1.5
+    }
+
+    /* Encabezado con imagen de fondo */
+    header{
+      background:url('/img/portada.jpg') center/cover no-repeat;
+      color:white;
+      padding:3rem 1rem;
+      text-align:center;
+      position:relative;
+    }
+
+    /* Capa oscura sobre la imagen para mejor legibilidad del texto */
+    header::after{
+      content:'';
+      position:absolute;
+      top:0; left:0; right:0; bottom:0;
+      background:rgba(0,0,0,0.5);
+    }
+
+    /* Contenido del header (texto y botones) */
+    header .hero{
+      position:relative;
+      z-index:1;
+      max-width:900px;
+      margin:0 auto;
+    }
+
+    /* Título principal */
+    h1{
+      margin:0 0 .6rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size:2.5rem;
+    }
+
+    /* Texto principal debajo del título */
+    p.lead{
+      margin:0 0 1rem;
+      font-size:1.2rem;
+    }
+
+    /* Estilos generales de botones */
+    .btn{
+      display:inline-block;
+      padding:.8rem 1.2rem;
+      border-radius:10px;
+      text-decoration:none;
+      transition:.3s;
+    }
+
+    /* Botón principal con color dorado */
+    .btn-primary{
+      background:var(--gold);
+      color:#fff;
+      font-weight:700;
+    }
+
+    .btn-primary:hover{
+      background:#b68d12;
+    }
+
+    /* Contenedor principal */
+    main{
+      max-width:1200px;
+      margin:2rem auto;
+      padding:0 1rem;
+    }
+
+    /* Menú de productos */
+    .menu{margin-bottom:2rem}
+    .menu h2{
+      font-size:1.8rem;
+      margin-bottom:1rem;
+      color:var(--red)
+    }
+
+    /* Filtros de categorías estilo “chip” */
+    .categories{
+      display:flex;
+      gap:.5rem;
+      flex-wrap:wrap;
+      margin-bottom:1rem;
+    }
+
+    .chip{
+      padding:.4rem .8rem;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid #ddd;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .chip.active,.chip:hover{
+      background:var(--red);
+      color:#fff;
+      border-color:var(--red);
+    }
+
+    /* Grilla de productos */
+    .items{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:1rem;
+    }
+
+    /* Tarjeta individual de producto */
+    .card{
+      background:#fff;
+      display:flex;
+      flex-direction:column;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      transition:.3s;
+    }
+
+    .card:hover{transform:translateY(-3px)}
+    .card img{width:100%;height:180px;object-fit:cover}
+    .card .meta{padding:.8rem;flex:1}
+    .card .meta h4{margin:.2rem 0}
+    .card .meta p{margin:.2rem 0;color:#666;font-size:.9rem}
+    .price{font-weight:700;color:var(--red)}
+    .add{
+      background:var(--red);
+      color:#fff;
+      padding:.5rem .8rem;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-size:.9rem;
+    }
+    .add:hover{background:#9b1c1c}
+
+    /* Carrito de compras */
+    aside.cart{
+      background:#fff;
+      padding:1rem;
+      border-radius:12px;
+      position:sticky;
+      top:1rem;
+      height:max-content;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06)
+    }
+    .cart h3{margin-top:0;color:var(--red)}
+    .cart-list{max-height:340px;overflow:auto;margin-bottom:.6rem}
+    .cart-item{
+      display:flex;
+      justify-content:space-between;
+      gap:.5rem;
+      padding:.4rem 0;
+      border-bottom:1px dashed #eee;
+      font-size:.9rem;
+    }
+    .cart-total{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-weight:700;
+      margin:.6rem 0;
+    }
+
+    /* Botones WhatsApp y vaciar carrito */
+    .wa-btn{
+      display:block;
+      text-align:center;
+      padding:.7rem;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      cursor:pointer;
+      transition:.3s;
+    }
+    .wa-btn.send{
+      background:linear-gradient(90deg,var(--red),var(--brown));
+      color:#fff;
+    }
+    .wa-btn.clear{
+      background:transparent;
+      border:1px solid #ddd;
+      color:#444;
+    }
+    .wa-btn:hover{opacity:.9}
+
+    /* Footer */
+    footer{
+      margin:2rem 0 4rem;
+      text-align:center;
+      color:#666;
+    }
+    .small{font-size:.9rem;color:#666}
+  
